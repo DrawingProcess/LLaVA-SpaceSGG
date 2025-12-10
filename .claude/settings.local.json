@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python run_llava_spacesgg.py:*)",
+      "Bash(pip install:*)",
+      "Bash(ls:*)",
+      "Bash(git lfs pull:*)",
+      "Bash(git lfs install:*)",
+      "Bash(python /home/work/sjchoi/semantic/run_llava_spacesgg.py:*)",
+      "Bash(PYTHONPATH=/home/work/sjchoi/semantic/LLaVA:$PYTHONPATH python:*)",
+      "Bash(PYTHONPATH=/home/work/sjchoi/semantic/all-seeing/all-seeing-v2:$PYTHONPATH python:*)",
+      "Bash(python:*)",
+      "Bash(tree:*)"
+    ]
+  }
+}
