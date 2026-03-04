@@ -61,9 +61,10 @@ ls -lh LLaVA/checkpoints/LLaVA-SpaceSGG/*.safetensors
 
 ### 3. Install Python Dependencies: Tested in CUDA 12.1
 ```bash
-cd LLaVA
 conda create -n llava python=3.10 -y
 conda activate llava
+
+cd LLaVA
 pip install --upgrade pip  # enable PEP 660 support
 pip install -e .
 cd ..
