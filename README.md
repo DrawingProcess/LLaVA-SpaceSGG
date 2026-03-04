@@ -59,8 +59,15 @@ Verify the files are downloaded (should be ~5GB each):
 ls -lh LLaVA/checkpoints/LLaVA-SpaceSGG/*.safetensors
 ```
 
-### 3. Install Python Dependencies
+### 3. Install Python Dependencies: Tested in CUDA 12.1
 ```bash
+cd LLaVA
+conda create -n llava python=3.10 -y
+conda activate llava
+pip install --upgrade pip  # enable PEP 660 support
+pip install -e .
+cd ..
+
 pip install -r requirements.txt
 ```
 
@@ -72,11 +79,18 @@ The main inference script is `run_llava_spacesgg.py`. It takes an image and a te
 
 #### Basic Usage
 ```bash
-PYTHONPATH=/home/work/sjchoi/semantic/LLaVA:$PYTHONPATH \
 python run_llava_spacesgg.py \
     --image-file /path/to/image.jpg \
     --query "Describe this image in detail." \
     --output-file output.txt
+```
+or
+
+basic output path: /path/to/image.jpg > /path/to/output.txt
+```bash
+python run_llava_spacesgg.py \
+    --image-file /path/to/image.jpg \
+    --query "Describe this image in detail."
 ```
 
 #### Parameters

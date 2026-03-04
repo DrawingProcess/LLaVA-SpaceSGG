@@ -3,6 +3,7 @@
 Modified inference script for LLaVA-SpaceSGG checkpoint
 Based on LLaVA/llava/eval/run_llava.py
 """
+import os
 import sys
 sys.path.insert(0, 'LLaVA')
 
@@ -143,8 +144,21 @@ def eval_model(args):
     print(outputs)
     print("="*50)
 
+    # image_file = /SSD1/dataset/pose/scannet/tasks/scannet_gs/scene0000_00/images/000000.jpg
+    # output_file = /SSD1/dataset/pose/scannet/tasks/scannet_gs/scene0000_00/llava/000000.txt
+
     # Save output to file if specified
     if args.output_file:
+        with open(args.output_file, 'w') as f:
+            f.write(outputs)
+        print(f"\nOutput saved to: {args.output_file}")
+    else:
+        # make directury: /SSD1/dataset/pose/scannet/tasks/scannet_gs/scene0000_00/llava
+        output_dir = os.path.join('/', *args.image_file.replace('images', 'llava').split('/')[:-1])
+        print(f"Creating directory: {output_dir}")
+        os.makedirs(output_dir, exist_ok=True)
+        
+        args.output_file = args.image_file.replace("images", "llava").replace(".jpg", ".txt").replace(".png", ".txt")
         with open(args.output_file, 'w') as f:
             f.write(outputs)
         print(f"\nOutput saved to: {args.output_file}")
@@ -152,7 +166,7 @@ def eval_model(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model-path", type=str, default="/home/work/sjchoi/semantic/LLaVA/checkpoints/LLaVA-SpaceSGG")
+    parser.add_argument("--model-path", type=str, default="./LLaVA/checkpoints/LLaVA-SpaceSGG")
     parser.add_argument("--model-base", type=str, default=None)
     parser.add_argument("--image-file", type=str, required=True)
     parser.add_argument("--query", type=str, required=True)
