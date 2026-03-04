@@ -47,7 +47,9 @@ git lfs install
 The checkpoint should be located at `LLaVA/checkpoints/LLaVA-SpaceSGG/`. If the model files are Git LFS pointers, pull them:
 
 ```bash
-cd LLaVA/checkpoints/LLaVA-SpaceSGG
+mkdir checkpoints
+git clone https://huggingface.co/wumengyangok/LLaVA-SpaceSGG
+cd LLaVA-SpaceSGG
 git lfs pull
 cd ../../../
 ```
